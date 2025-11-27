@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Travel website</title>
+ 
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+
+</head>
+<body>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Travel Guide</title>
+  <!-- Bootstrap 5 CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body { font-family: 'Segoe UI', sans-serif; }
+    .hero {
+      background: url('travelpic.jpg') no-repeat center center;
+      background-size: cover;
+      height: 80vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      text-shadow: 2px 2px 6px rgba(0,0,0,0.7);
+    }
+    .hero h1 { font-size: 3rem; }
+    .card img { height: 200px; object-fit: cover; }
+    footer { background: #343a40; color: white; padding: 20px 0; }
+  </style>
+</head>
+<body>
+
+
+
+
+<nav class="nav">
+  <a class="nav-link active" aria-current="page" href="#" data-bs-toggle="modal" data-bs-target="#loginModal"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-person-fill" viewBox="0 0 16 16">
+  <path d="M3 14s-1 0-1-1 1-4 6-4 6 3 6 4-1 1-1 1zm5-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6"/>
+</svg>Login</a>
+
+  <a class="nav-link" href="#" data-bs-toggle="modal" data-bs-target="#registerModal"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-person-plus-fill" viewBox="0 0 16 16">
+  <path d="M1 14s-1 0-1-1 1-4 6-4 6 3 6 4-1 1-1 1zm5-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6"/>
+  <path fill-rule="evenodd" d="M13.5 5a.5.5 0 0 1 .5.5V7h1.5a.5.5 0 0 1 0 1H14v1.5a.5.5 0 0 1-1 0V8h-1.5a.5.5 0 0 1 0-1H13V5.5a.5.5 0 0 1 .5-.5"/>
+</svg>Register</a>
+
+  <a class="nav-link" href="#"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-telephone-fill" viewBox="0 0 16 16">
+  <path fill-rule="evenodd" d="M1.885.511a1.745 1.745 0 0 1 2.61.163L6.29 2.98c.329.423.445.974.315 1.494l-.547 2.19a.68.68 0 0 0 .178.643l2.457 2.457a.68.68 0 0 0 .644.178l2.189-.547a1.75 1.75 0 0 1 1.494.315l2.306 1.794c.829.645.905 1.87.163 2.611l-1.034 1.034c-.74.74-1.846 1.065-2.877.702a18.6 18.6 0 0 1-7.01-4.42 18.6 18.6 0 0 1-4.42-7.009c-.362-1.03-.037-2.137.703-2.877z"/>
+</svg>Call -Us-Now 815-732-4567</a>
+ 
+</nav>
+
+
+
+
+<!-- ✅ Login Modal -->
+<div class="modal fade" id="loginModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header bg-success text-white">
+        <h5 class="modal-title">Login</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <form>
+          <div class="mb-3">
+            <label class="form-label">Email</label>
+            <input type="email" class="form-control" placeholder="Enter your email" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Password</label>
+            <input type="password" class="form-control" placeholder="Enter your password" required>
+          </div>
+          <button type="submit" class="btn btn-success w-100">Login</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+<!-- ✅ Register Modal -->
+<div class="modal fade" id="registerModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header bg-success text-white">
+        <h5 class="modal-title">Register</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <form>
+          <div class="mb-3">
+            <label class="form-label">Full Name</label>
+            <input type="text" class="form-control" placeholder="Enter your name" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Email</label>
+            <input type="email" class="form-control" placeholder="Enter your email" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Password</label>
+            <input type="password" class="form-control" placeholder="Create a password" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Confirm Password</label>
+            <input type="password" class="form-control" placeholder="Re-enter your password" required>
+          </div>
+          <button type="submit" class="btn btn-success w-100">Register</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+
+
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="#">Travel Guide</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link active" href="#">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#destinations">Destinations</a></li>
+         <li class="nav-item"><a class="nav-link" href="#tours">Tours</a></li>
+
+          <li class="nav-item"><a class="nav-link" href="#">Contact</a></li>
+
+         
+
+
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+<section class="hero text-top">
+    <div class="container">
+        <h1 class="fw-bold mb-4"> Explore the World with Us</h1>
+    <p class="lead text-center" style="line-height: 1;">Discover amazing destinations and unforgettable experiences</p>
+    <div class="text-center">
+    <a href="#destinations" class="btn btn-success btn-lg mt-3">Explore Now</a>
+</div>
+    </div>
+</section>
+
+  <style>
+    .btn btn-success btn-lg mt-3
+    {
+      text-align: center;
+    }
+    .lead{
+      text-align: center;
+    }
+
+    .fw-bold {
+      text-align: center;
+
+    }
+  .hero {
+    color: black;
+  }
+</style>
+
+
+
+<style>
+.hero {
+  position: relative;
+  background: url('travelpic.jpg') no-repeat center center;
+  background-size: cover;
+  height: 80vh;
+  display: flex;
+  justify-content: center;  /* centers horizontally */
+  align-items: flex-end;    /* stays at bottom */
+}
+
+.hero-content {
+  color: black;
+  text-align: center;
+  margin-bottom: 40px; /* space from bottom edge */
+}
+</style>
+
+
+
+<!-- Destinations Section -->
+<section id="destinations" class="py-5">
+  <div class="container text-center">
+
+    <!-- Destination Search Bar -->
+    <div class="row mb-4 justify-content-center">
+      <div class="col-md-8">
+        <form class="d-flex flex-wrap justify-content-center align-items-center" role="search" onsubmit="event.preventDefault();">
+          <label for="destinationSearch" class="me-2 mb-2 fw-semibold text-success">Where:</label>
+          <input 
+            class="form-control me-2 mb-2"
+            type="search"
+            id="destinationSearch"
+            placeholder="🔍 Search for destinations..."
+            aria-label="Search"
+            onkeyup="searchDestination()"
+            style="max-width: 300px;"
+          >
+
+          <label for="travelDate" class="me-2 mb-2 fw-semibold text-success">When:</label>
+          <input 
+            class="form-control me-2 mb-2"
+            type="date"
+            id="travelDate"
+            aria-label="Select Date"
+            style="max-width: 200px;"
+          >
+
+          <button class="btn btn-success mb-2" type="submit">Search</button>
+        </form>
+      </div>
+    </div>
+
+    <h2 class="fw-bold mb-4">Popular Destinations</h2>
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="card">
+          <img src="paris.jpg" class="card-img-top" alt="Paris">
+          <div class="card-body">
+            <h5 class="card-title">Paris</h5>
+            <p class="card-text">Experience the city of love with its beautiful landmarks and cuisine.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card">
+          <img src="thailandd.jpg" class="card-img-top" alt="Thailand">
+          <div class="card-body">
+            <h5 class="card-title">Thailand</h5>
+            <p class="card-text">Thailand’s beauty lies in its stunning beaches, lush jungles, ornate temples, and vibrant culture that captivates every traveler.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card">
+          <img src="newyork.avif" class="card-img-top" alt="New York">
+          <div class="card-body">
+            <h5 class="card-title">New York</h5>
+            <p class="card-text">Discover the bustling city with iconic landmarks and culture.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- More Destinations Button -->
+<div class="row mt-3">
+  <div class="col text-center">
+    <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#moreDestinationsModal">
+      More Destinations
+    </button>
+  </div>
+</div>
+
+ 
+
+
+
+<!-- Modal for More Destinations -->
+<div class="modal fade" id="moreDestinationsModal" tabindex="-1" aria-labelledby="moreDestinationsModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header bg-success text-white">
+        <h5 class="modal-title" id="moreDestinationsModalLabel">Other Destinations</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <ul class="list-group text-start">
+          <li class="list-group-item"><strong>Bali 🌴</strong> — Tropical beaches & paradise.</li>
+          <li class="list-group-item"><strong>Istanbul 🕌</strong> — Historic & cultural gems.</li>
+          <li class="list-group-item"><strong>Rome 🏛️</strong> — Ancient history & landmarks.</li>
+          <li class="list-group-item"><strong>Dubai 🏙️</strong> — Luxury, desert & modern sights.</li>
+          <li class="list-group-item"><strong>🏔️ Switzerland</strong> — Snowy Alps, scenic trains, and serene lakes.</li>
+          
+          <li class="list-group-item"><strong>🎨 Italy</strong> — Ancient history, art, and mouthwatering cuisine.</li>
+          <li class="list-group-item"><strong>🌿 Singapore</strong> — Modern marvels, gardens, and city beauty.</li>
+          <li class="list-group-item"><strong>🌸 Japan</strong> — Cherry blossoms, culture, and futuristic cities.</li>
+         <li class="list-group-item"><strong>🏛️ Greece</strong> — White-washed islands and Aegean sunsets.</li>
+         <li class="list-group-item"><strong>🕌 Egypt</strong> — The Pyramids, Nile cruises, and ancient wonders.</li>
+         <li class="list-group-item"><strong>🌴 Kerala</strong> — God’s Own Country with backwaters and lush greenery.</li>
+        </ul>
+        </ul>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+
+<!-- Tours Section with Carousel -->
+<section id="tours" class="py-5 bg-light">
+  <div class="container text-center">
+    <h2 class="fw-bold mb-4">Our Tour Categories</h2>
+
+    <div id="tourCarousel" class="carousel slide" data-bs-ride="carousel">
+      <div class="carousel-inner">
+
+        <!-- Slide 1 -->
+        <div class="carousel-item active">
+          <div class="row g-4 justify-content-center">
+            <div class="col-md-3">
+              <div class="card h-100 shadow-sm">
+                <img src="honeymoon.webp" class="card-img-top" alt="Honeymoon">
+                <div class="card-body">
+                  <h5 class="card-title">Honeymoon Tours</h5>
+                  <p class="card-text">Romantic escapes for couples in dream destinations.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-3">
+              <div class="card h-100 shadow-sm">
+                <img src="adventure.jpg" class="card-img-top" alt="Adventure">
+                <div class="card-body">
+                  <h5 class="card-title">Adventure Tours</h5>
+                  <p class="card-text">Thrilling mountain climbs, rafting, and jungle treks.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-3">
+              <div class="card h-100 shadow-sm">
+                <img src="beach.jpg" class="card-img-top" alt="Beaches">
+                <div class="card-body">
+                  <h5 class="card-title">Beach Tours</h5>
+                  <p class="card-text">Relax on golden sands with crystal-clear waters and sunsets.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 2 -->
+        <div class="carousel-item">
+          <div class="row g-4 justify-content-center">
+            <div class="col-md-3">
+              <div class="card h-100 shadow-sm">
+                <img src="https://images.unsplash.com/photo-1513836279014-a89f7a76ae86?fit=crop&w=600&q=80" class="card-img-top" alt="Safari">
+                <div class="card-body">
+                  <h5 class="card-title">Safari Tours</h5>
+                  <p class="card-text">Witness wildlife up close with exciting safari experiences.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-3">
+              <div class="card h-100 shadow-sm text-center">
+                <img src="tour1.avif" class="card-img-top" alt="Other Tours">
+                <div class="card-body">
+                  <h5 class="card-title">Other Tours</h5>
+                  <p class="card-text">Discover unique experiences that go beyond the ordinary.</p>
+                  <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#otherToursModal">Explore More</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Controls -->
+      <button class="carousel-control-prev" type="button" data-bs-target="#tourCarousel" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon bg-dark rounded-circle" aria-hidden="true"></span>
+      </button>
+      <button class="carousel-control-next" type="button" data-bs-target="#tourCarousel" data-bs-slide="next">
+        <span class="carousel-control-next-icon bg-dark rounded-circle" aria-hidden="true"></span>
+      </button>
+
+    </div>
+  </div>
+</section>
+
+<!-- Modal for Other Tours -->
+<div class="modal fade" id="otherToursModal" tabindex="-1" aria-labelledby="otherToursModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header bg-success text-white">
+        <h5 class="modal-title" id="otherToursModalLabel">Special Tour Experiences</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <ul class="list-group">
+          <li class="list-group-item"><strong>Cultural Escapes 🎭</strong> — Immerse in local traditions and festivals.</li>
+          <li class="list-group-item"><strong>Savory Journeys 🍛</strong> — Taste the world’s most authentic flavors.</li>
+          <li class="list-group-item"><strong>Historic Journeys 🏛️</strong> — Discover timeless landmarks and stories.</li>
+          <li class="list-group-item">
+          <strong>Mountain Escapades ⛰️</strong> — Breathe in the fresh air and trek through scenic peaks.
+          </li>
+         <li class="list-group-item">
+         <strong>Island Retreats 🏝️</strong> — Relax in hidden islands with turquoise waters and palm shores.
+         </li>
+         <li class="list-group-item">
+         <strong>Wildlife Wonders 🦁</strong> — Discover the magic of nature and meet the wild up close.
+         </li>
+         <li class="list-group-item">
+         <strong>Festive Trails 🎉</strong> — Celebrate vibrant festivals and colorful local traditions.
+         </li>
+         <li class="list-group-item">
+         <strong>Wellness Retreats 🧘‍♀️</strong> — Reconnect with yourself through yoga, spas, and nature.
+         </li>
+        </ul>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+
+
+
+
+
+
+<!-- Modal for Other Tours -->
+<div class="modal fade" id="otherToursModal" tabindex="-1" aria-labelledby="otherToursModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header bg-success text-white">
+        <h5 class="modal-title" id="otherToursModalLabel">Special Tour Experiences</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <ul class="list-group">
+          <li class="list-group-item">
+            <strong>Cultural Escapes🎭</strong> — Immerse yourself in local traditions, art, and vibrant festivals.
+          </li>
+          <li class="list-group-item">
+            <strong>Savory Journeys 🍛</strong> — Delight your senses with rich flavors and local specialties..
+          </li>
+          <li class="list-group-item">
+            <strong>Historic Journeys🏛️</strong> — Step back in time and uncover stories behind iconic landmarks and ancient wonders.
+          </li>
+           <li class="list-group-item">
+          <strong>Mountain Escapades ⛰️</strong> — Breathe in the fresh air and trek through scenic peaks.
+          </li>
+         <li class="list-group-item">
+         <strong>Island Retreats 🏝️</strong> — Relax in hidden islands with turquoise waters and palm shores.
+         </li>
+         <li class="list-group-item">
+         <strong>Wildlife Wonders 🦁</strong> — Discover the magic of nature and meet the wild up close.
+         </li>
+         <li class="list-group-item">
+         <strong>Festive Trails 🎉</strong> — Celebrate vibrant festivals and colorful local traditions.
+         </li>
+         <li class="list-group-item">
+         <strong>Wellness Retreats 🧘‍♀️</strong> — Reconnect with yourself through yoga, spas, and nature.
+         </li>
+        </ul>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+
+
+
+
+
+
+  <!-- Footer -->
+  <footer class="text-center">
+    <div class="container">
+      <p class="mb-0">© 2025 Travel Guide| All Rights Reserved</p>
+    </div>
+  </footer>
+
+
+
+
+
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+
+<script>
+  function searchDestination() {
+    const input = document.getElementById("destinationSearch").value.toLowerCase();
+    const cards = document.querySelectorAll("#destinations .card");
+
+    cards.forEach(card => {
+      const title = card.querySelector(".card-title").textContent.toLowerCase();
+      if (title.includes(input) || input === "") {
+        card.parentElement.style.display = "block";
+      } else {
+        card.parentElement.style.display = "none";
+      }
+    });
+  }
+</script>
+
+<script>
+function searchDestination() {
+  const input = document.getElementById("destinationSearch").value.trim().toLowerCase();
+  const cards = document.querySelectorAll("#destinations .card");
+
+  cards.forEach(card => {
+    const title = card.querySelector(".card-title").textContent.trim().toLowerCase();
+    const col = card.closest("[class*='col-']");
+    if (input === "" || title.includes(input)) {
+      col.style.display = "";
+    } else {
+      col.style.display = "none";
+    }
+  });
+}
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
